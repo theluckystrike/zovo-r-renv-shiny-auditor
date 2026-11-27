@@ -1,0 +1,288 @@
+{
+  "name": "zovo-r-renv-shiny-auditor",
+  "displayName": "R, renv & Shiny Config View",
+  "description": "Inspect renv.lock, .Renviron, .Rprofile and _shiny.yml files offline in VS Code: package hashes, CRAN repos, secret leaks and Shiny hygiene.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-r-renv-shiny-auditor"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-r-renv-shiny-auditor/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-r-renv-shiny-auditor#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "r",
+    "renv",
+    "shiny",
+    "cran",
+    "bioconductor",
+    "lockfile",
+    "security",
+    "audit",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-rrenvshiny.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-rrenvshiny.viewer",
+        "displayName": "R, renv & Shiny Config View",
+        "selector": [
+          { "filenamePattern": "renv.lock" },
+          { "filenamePattern": ".Renviron" },
+          { "filenamePattern": ".Rprofile" },
+          { "filenamePattern": "_shiny.yml" },
+          { "filenamePattern": "_shiny.yaml" },
+          { "filenamePattern": "rsconnect.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoRRenvShiny.openWith",
+        "title": "Open in R, renv & Shiny Config View",
+        "category": "R, renv & Shiny Config View",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "zovoRRenvShiny.openSample",
+        "title": "Open the Sample renv Lockfile",
+        "category": "R, renv & Shiny Config View"
+      },
+      {
+        "command": "zovoRRenvShiny.openWalkthrough",
+        "title": "Get Started",
+        "category": "R, renv & Shiny Config View"
+      },
+      {
+        "command": "zovoRRenvShiny.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "R, renv & Shiny Config View"
+      },
+      {
+        "command": "zovoRRenvShiny.supportDeveloper",
+        "title": "Support the developer",
+        "category": "R, renv & Shiny Config View"
+      },
+      {
+        "command": "zovoRRenvShiny.auditRRenvShinyConfig",
+        "title": "Audit R, renv and Shiny config (Pro, 1 free try)",
+        "category": "R, renv & Shiny Config View"
+      },
+      {
+        "command": "zovoRRenvShiny.diffRRenvShinyConfig",
+        "title": "Compare two R or renv configs (Pro, 1 free try)",
+        "category": "R, renv & Shiny Config View"
+      },
+      {
+        "command": "zovoRRenvShiny.exportRRenvShinyInventory",
+        "title": "Export R and renv config report (Pro, 1 free try)",
+        "category": "R, renv & Shiny Config View"
+      },
+      {
+        "command": "zovoRRenvShiny.zovoPro.auditRRenvShinyConfig",
+        "title": "Zovo Pro: Audit R, renv and Shiny config"
+      },
+      {
+        "command": "zovoRRenvShiny.zovoPro.diffRRenvShinyConfig",
+        "title": "Zovo Pro: Compare two R or renv configs"
+      },
+      {
+        "command": "zovoRRenvShiny.zovoPro.exportRRenvShinyInventory",
+        "title": "Zovo Pro: Export R and renv config report"
+      },
+      {
+        "command": "zovoRRenvShiny.zovoTitle.auditRRenvShinyConfig",
+        "title": "Zovo Pro: Audit R, renv and Shiny config"
+      },
+      {
+        "command": "zovoRRenvShiny.zovoTitle.diffRRenvShinyConfig",
+        "title": "Zovo Pro: Compare two R or renv configs"
+      },
+      {
+        "command": "zovoRRenvShiny.zovoTitle.exportRRenvShinyInventory",
+        "title": "Zovo Pro: Export R and renv config report"
+      },
+      {
+        "command": "zovoRRenvShiny.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRRenvShiny.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRRenvShiny.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRRenvShiny.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRRenvShiny.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRRenvShiny.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoRRenvShiny.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoRRenvShiny.zovoTitle.auditRRenvShinyConfig",
+          "when": "activeCustomEditorId == 'zovo-rrenvshiny.viewer' && config.zovoRRenvShiny.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRRenvShiny.zovoTitle.diffRRenvShinyConfig",
+          "when": "activeCustomEditorId == 'zovo-rrenvshiny.viewer' && config.zovoRRenvShiny.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRRenvShiny.zovoTitle.exportRRenvShinyInventory",
+          "when": "activeCustomEditorId == 'zovo-rrenvshiny.viewer' && config.zovoRRenvShiny.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoRRenvShiny.openWith",
+          "when": "resourceFilename =~ /^(renv\\.lock|\\.Renviron|\\.Rprofile|_shiny\\.ya?ml|rsconnect\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoRRenvShiny.zovoPro.auditRRenvShinyConfig",
+          "when": "resourceFilename =~ /^(renv\\.lock|\\.Renviron|\\.Rprofile|_shiny\\.ya?ml|rsconnect\\.json)$/i && !explorerResourceIsFolder && config.zovoRRenvShiny.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoRRenvShiny.zovoPro.diffRRenvShinyConfig",
+          "when": "resourceFilename =~ /^(renv\\.lock|\\.Renviron|\\.Rprofile|_shiny\\.ya?ml|rsconnect\\.json)$/i && !explorerResourceIsFolder && config.zovoRRenvShiny.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoRRenvShiny.zovoPro.exportRRenvShinyInventory",
+          "when": "resourceFilename =~ /^(renv\\.lock|\\.Renviron|\\.Rprofile|_shiny\\.ya?ml|rsconnect\\.json)$/i && !explorerResourceIsFolder && config.zovoRRenvShiny.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoRRenvShiny.auditRRenvShinyConfig", "when": "config.zovoRRenvShiny.showProTools" },
+        { "command": "zovoRRenvShiny.diffRRenvShinyConfig", "when": "config.zovoRRenvShiny.showProTools" },
+        { "command": "zovoRRenvShiny.exportRRenvShinyInventory", "when": "config.zovoRRenvShiny.showProTools" },
+        { "command": "zovoRRenvShiny.zovoPro.auditRRenvShinyConfig", "when": "false" },
+        { "command": "zovoRRenvShiny.zovoPro.diffRRenvShinyConfig", "when": "false" },
+        { "command": "zovoRRenvShiny.zovoPro.exportRRenvShinyInventory", "when": "false" },
+        { "command": "zovoRRenvShiny.zovoTitle.auditRRenvShinyConfig", "when": "false" },
+        { "command": "zovoRRenvShiny.zovoTitle.diffRRenvShinyConfig", "when": "false" },
+        { "command": "zovoRRenvShiny.zovoTitle.exportRRenvShinyInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "R, renv & Shiny Config View",
+      "properties": {
+        "zovoRRenvShiny.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "R, renv and Shiny config files up to this size open in R, renv & Shiny Config View."
+        },
+        "zovoRRenvShiny.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed packages, repositories, environment variables and findings shown on one page."
+        },
+        "zovoRRenvShiny.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (config audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoRRenvShiny.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 R or renv config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoRRenvShiny.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.rrenvshiny.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoRRenvShiny.start",
+        "title": "Get started with R, renv & Shiny Config View",
+        "description": "Inspect renv.lock, .Renviron, .Rprofile and _shiny.yml files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an R or renv config",
+            "description": "Click any renv.lock, .Renviron, .Rprofile or _shiny.yml file in the Explorer, or run Open in R, renv & Shiny Config View.\n[Open the sample renv lockfile](command:zovoRRenvShiny.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An renv.lock file open in the viewer showing locked R packages, CRAN repository provenance, hashes and hygiene findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoRRenvShiny.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

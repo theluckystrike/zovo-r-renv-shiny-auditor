@@ -1,0 +1,7 @@
+# Sample Shiny deployment configuration
+app_dir: ./app
+port: 3838
+debug: true
+cors_origin: "*"
+api_token: "shny_live_982341098234"
+backend_url: "http://metrics.internal.local:8080"
